@@ -498,3 +498,74 @@ All checks passed:
 
 ### Evidence
 - `.sisyphus/evidence/task-14-biome.log` - Full Biome output and fixes
+
+---
+
+## Task 15: Final QA Verification
+
+### Summary
+Executed end-to-end final QA for dev runtime, route navigation, screenshots, build, and Biome checks. Verification surfaced blocking issues on `/components` and failing CI checks.
+
+### QA Execution Results
+- [x] Dev server started on `http://localhost:5173` (port listening verified)
+- [x] Home page `/` rendered correctly and screenshot captured
+- [x] Navigation from `/` to `/components` triggered correctly
+- [ ] Components page rendered correctly (blocked by runtime exception)
+- [ ] All 20+ components visible and functional (blocked before tab/content render)
+- [ ] No console errors (multiple runtime errors observed)
+- [ ] `npm run build` succeeds (TypeScript errors)
+- [ ] `npx @biomejs/biome check .` passes (many diagnostics)
+
+### Blocking Runtime Issue
+- Route: `/components`
+- Error: `ReferenceError: RadioGroup is not defined`
+- Source: `src/pages/components-page.tsx`
+- Impact: React Router error boundary renders, component showcase tabs/interactions cannot be executed
+
+### Build Failure Details
+`npm run build` failed with TypeScript errors in `src/pages/components-page.tsx` for unresolved names:
+- `RadioGroup`, `RadioGroupItem`
+- `radioValue`, `setRadioValue`
+- `Switch`, `switchEnabled`, `setSwitchEnabled`
+
+### Biome Check Status
+`npx @biomejs/biome check .` failed with project-wide diagnostics (3684 errors, 3154 warnings, 152 infos reported before truncation). Key categories observed:
+- `lint/style/useImportType` in multiple `src/components/ui/*.tsx` files
+- `assist/source/organizeImports` in multiple project files
+- Formatting issue in `.sisyphus/boulder.json`
+- A11y diagnostics in `src/components/ui/breadcrumb.tsx`
+
+### Evidence
+- `.sisyphus/evidence/task-15-final-home.png` - Final home page screenshot
+- `.sisyphus/evidence/task-15-final-components.png` - Components route screenshot (error boundary state)
+- `.sisyphus/evidence/task-15-final-checks.log` - Build + Biome full output and exit codes
+- `.sisyphus/evidence/task-15-browser-console.log` - Browser console output captured during QA
+- `.sisyphus/evidence/task-15-dev-server.log` - Dev server startup log
+
+### Task 15 Fix Verification (Continuation)
+
+#### Fixes Applied
+- Updated `src/pages/components-page.tsx` imports:
+  - Added `RadioGroup`, `RadioGroupItem` from `@/components/ui/radio-group`
+  - Added `Switch` from `@/components/ui/switch`
+- Added missing component state:
+  - `radioValue` / `setRadioValue` with default `"option1"`
+  - `switchEnabled` / `setSwitchEnabled` with default `false`
+
+#### Re-Verification Results
+- [x] `npm run build` passes (exit code 0)
+- [x] `/components` renders without runtime crash
+- [x] All tabs verified: Core, Feedback, Data, Navigation
+- [x] Interactive checks verified:
+  - Dialog open/close
+  - Alert dialog open/cancel
+  - Toast trigger
+  - Tooltip visibility on hover
+  - Core form interactions (Input, RadioGroup, Switch, Select, Checkbox)
+- [x] Console error check clean (`0` errors)
+
+#### Additional Evidence
+- `.sisyphus/evidence/task-15-final-components-fixed.png` - Components page after fixes
+- `.sisyphus/evidence/task-15-browser-console-fixed.log` - Console error-level output (0 errors)
+- `.sisyphus/evidence/task-15-final-checks.log` - Updated build verification (exit 0)
+- `.sisyphus/evidence/task-15-dev-server-fix.log` - Dev server log for fix run

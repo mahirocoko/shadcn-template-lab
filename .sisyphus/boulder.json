@@ -1,6 +1,10 @@
 {
   "active_plan": "/Users/mahiro/Git/me/vibe-code/shadcn-template/.sisyphus/plans/init-project.md",
   "started_at": "2026-02-16T09:03:33.017Z",
-  "session_ids": ["ses_39a5e0482ffeLqDQzz66scKCtS", "ses_39a5e0482ffeLqDQzz66scKCtS"],
+  "session_ids": [
+    "ses_39a5e0482ffeLqDQzz66scKCtS",
+    "ses_39a5e0482ffeLqDQzz66scKCtS",
+    "ses_3993d67acffe1gRDcjiEB4E6Fc"
+  ],
   "plan_name": "init-project"
 }
