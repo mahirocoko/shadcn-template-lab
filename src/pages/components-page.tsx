@@ -257,9 +257,7 @@ function ComponentsPage() {
               </CardHeader>
               <CardContent>
                 <Dialog>
-                  <DialogTrigger asChild>
-                    <Button variant="outline">Open Dialog</Button>
-                  </DialogTrigger>
+                  <DialogTrigger render={<Button variant="outline" />}>Open Dialog</DialogTrigger>
                   <DialogContent>
                     <DialogHeader>
                       <DialogTitle>Are you sure?</DialogTitle>
@@ -283,9 +281,7 @@ function ComponentsPage() {
               </CardHeader>
               <CardContent>
                 <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button variant="destructive">Delete Account</Button>
-                  </AlertDialogTrigger>
+                  <AlertDialogTrigger render={<Button variant="destructive" />}>Delete Account</AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
                       <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
@@ -519,10 +515,8 @@ function ComponentsPage() {
               </CardHeader>
               <CardContent>
                 <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="outline">
-                      Open Menu <ChevronDown className="ml-2 h-4 w-4" />
-                    </Button>
+                  <DropdownMenuTrigger render={<Button variant="outline" />}>
+                    Open Menu <ChevronDown className="ml-2 h-4 w-4" />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
                     <DropdownMenuLabel>My Account</DropdownMenuLabel>
