@@ -23,19 +23,11 @@ const badgeVariants = cva(
   },
 );
 
-interface BadgeProps
-  extends React.HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof badgeVariants> {
+interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {
   render?: React.ReactElement;
 }
 
-function Badge({
-  className,
-  variant = "default",
-  render,
-  children,
-  ...props
-}: BadgeProps) {
+function Badge({ className, variant = "default", render, children, ...props }: BadgeProps) {
   if (render) {
     return React.cloneElement(render, {
       ...props,
@@ -47,12 +39,7 @@ function Badge({
   }
 
   return (
-    <span
-      data-slot="badge"
-      data-variant={variant}
-      className={cn(badgeVariants({ variant }), className)}
-      {...props}
-    >
+    <span data-slot="badge" data-variant={variant} className={cn(badgeVariants({ variant }), className)} {...props}>
       {children}
     </span>
   );

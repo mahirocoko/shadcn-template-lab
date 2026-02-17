@@ -6,21 +6,15 @@ import { Menu } from "@base-ui/react/menu";
 
 import { cn } from "@/lib/utils";
 
-function DropdownMenu({
-  ...props
-}: React.ComponentProps<typeof Menu.Root>) {
+function DropdownMenu({ ...props }: React.ComponentProps<typeof Menu.Root>) {
   return <Menu.Root data-slot="dropdown-menu" {...props} />;
 }
 
-function DropdownMenuPortal({
-  ...props
-}: React.ComponentProps<typeof Menu.Portal>) {
+function DropdownMenuPortal({ ...props }: React.ComponentProps<typeof Menu.Portal>) {
   return <Menu.Portal data-slot="dropdown-menu-portal" {...props} />;
 }
 
-function DropdownMenuTrigger({
-  ...props
-}: React.ComponentProps<typeof Menu.Trigger>) {
+function DropdownMenuTrigger({ ...props }: React.ComponentProps<typeof Menu.Trigger>) {
   return <Menu.Trigger data-slot="dropdown-menu-trigger" {...props} />;
 }
 
@@ -48,9 +42,7 @@ function DropdownMenuContent({
   );
 }
 
-function DropdownMenuGroup({
-  ...props
-}: React.ComponentProps<typeof Menu.Group>) {
+function DropdownMenuGroup({ ...props }: React.ComponentProps<typeof Menu.Group>) {
   return <Menu.Group data-slot="dropdown-menu-group" {...props} />;
 }
 
@@ -77,11 +69,7 @@ function DropdownMenuItem({
   );
 }
 
-function DropdownMenuCheckboxItem({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof Menu.CheckboxItem>) {
+function DropdownMenuCheckboxItem({ className, children, ...props }: React.ComponentProps<typeof Menu.CheckboxItem>) {
   return (
     <Menu.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
@@ -101,17 +89,11 @@ function DropdownMenuCheckboxItem({
   );
 }
 
-function DropdownMenuRadioGroup({
-  ...props
-}: React.ComponentProps<typeof Menu.RadioGroup>) {
+function DropdownMenuRadioGroup({ ...props }: React.ComponentProps<typeof Menu.RadioGroup>) {
   return <Menu.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
-function DropdownMenuRadioItem({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof Menu.RadioItem>) {
+function DropdownMenuRadioItem({ className, children, ...props }: React.ComponentProps<typeof Menu.RadioItem>) {
   return (
     <Menu.RadioItem
       data-slot="dropdown-menu-radio-item"
@@ -155,10 +137,7 @@ function DropdownMenuLabel({
   );
 }
 
-function DropdownMenuSeparator({
-  className,
-  ...props
-}: React.ComponentProps<typeof Menu.Separator>) {
+function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typeof Menu.Separator>) {
   return (
     <Menu.Separator
       data-slot="dropdown-menu-separator"
@@ -168,25 +147,17 @@ function DropdownMenuSeparator({
   );
 }
 
-function DropdownMenuShortcut({
-  className,
-  ...props
-}: React.ComponentProps<"span">) {
+function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="dropdown-menu-shortcut"
-      className={cn(
-        "text-muted-foreground ml-auto text-xs tracking-widest",
-        className,
-      )}
+      className={cn("text-muted-foreground ml-auto text-xs tracking-widest", className)}
       {...props}
     />
   );
 }
 
-function DropdownMenuSub({
-  ...props
-}: React.ComponentProps<typeof Menu.Root>) {
+function DropdownMenuSub({ ...props }: React.ComponentProps<typeof Menu.Root>) {
   return <Menu.Root data-slot="dropdown-menu-sub" {...props} />;
 }
 
@@ -217,8 +188,7 @@ function DropdownMenuSubTrigger({
 function DropdownMenuSubContent({
   className,
   ...props
-}: React.ComponentProps<typeof Menu.Positioner> &
-  React.ComponentProps<typeof Menu.Popup>) {
+}: React.ComponentProps<typeof Menu.Positioner> & React.ComponentProps<typeof Menu.Popup>) {
   return (
     <Menu.Portal>
       <Menu.Positioner>

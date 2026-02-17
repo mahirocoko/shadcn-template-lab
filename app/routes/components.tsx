@@ -58,7 +58,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
-function ComponentsPage() {
+export default function ComponentsPage() {
   const [progress, setProgress] = useState(45);
   const [checkboxChecked, setCheckboxChecked] = useState(false);
   const [radioValue, setRadioValue] = useState("option1");
@@ -66,16 +66,16 @@ function ComponentsPage() {
 
   return (
     <TooltipProvider>
-      <div className="container mx-auto py-8 px-4 max-w-6xl">
+      <div className="container mx-auto max-w-6xl px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">
+          <h1 className="bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-4xl font-bold tracking-tight">
             Components Showcase
           </h1>
-          <p className="text-muted-foreground mt-2">All 24 shadcn/ui components with interactive demos</p>
+          <p className="mt-2 text-muted-foreground">All 24 shadcn/ui components with interactive demos</p>
         </div>
 
         <Tabs defaultValue="core" className="space-y-6">
-          <TabsList className="grid grid-cols-4 w-full max-w-md">
+          <TabsList className="grid w-full max-w-md grid-cols-4">
             <TabsTrigger value="core">Core</TabsTrigger>
             <TabsTrigger value="feedback">Feedback</TabsTrigger>
             <TabsTrigger value="data">Data</TabsTrigger>
@@ -179,7 +179,7 @@ function ComponentsPage() {
                 <CardDescription>Single selection from multiple options</CardDescription>
               </CardHeader>
               <CardContent>
-                <RadioGroup value={radioValue} onValueChange={setRadioValue}>
+                <RadioGroup value={radioValue} onValueChange={(value) => setRadioValue(value as string)}>
                   <div className="flex items-center space-x-2">
                     <RadioGroupItem value="option1" id="r1" />
                     <Label htmlFor="r1">Option One</Label>
@@ -193,7 +193,7 @@ function ComponentsPage() {
                     <Label htmlFor="r3">Option Three</Label>
                   </div>
                 </RadioGroup>
-                <p className="text-sm text-muted-foreground mt-2">Selected: {radioValue}</p>
+                <p className="mt-2 text-sm text-muted-foreground">Selected: {radioValue}</p>
               </CardContent>
             </Card>
 
@@ -351,7 +351,7 @@ function ComponentsPage() {
                   <Button size="sm" onClick={() => setProgress(Math.min(100, progress + 10))}>
                     +10%
                   </Button>
-                  <span className="text-sm text-muted-foreground self-center">{progress}%</span>
+                  <span className="self-center text-sm text-muted-foreground">{progress}%</span>
                 </div>
               </CardContent>
             </Card>
@@ -385,17 +385,13 @@ function ComponentsPage() {
               <CardContent>
                 <div className="flex gap-4">
                   <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button variant="outline">Hover me</Button>
-                    </TooltipTrigger>
+                    <TooltipTrigger render={<Button variant="outline" />}>Hover me</TooltipTrigger>
                     <TooltipContent>
                       <p>This is a helpful tooltip!</p>
                     </TooltipContent>
                   </Tooltip>
                   <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button variant="secondary">Another tooltip</Button>
-                    </TooltipTrigger>
+                    <TooltipTrigger render={<Button variant="secondary" />}>Another tooltip</TooltipTrigger>
                     <TooltipContent>
                       <p>Tooltips can contain more details.</p>
                     </TooltipContent>
@@ -560,7 +556,7 @@ function ComponentsPage() {
                 <CardDescription>Searchable command palette</CardDescription>
               </CardHeader>
               <CardContent>
-                <Command className="rounded-lg border shadow-md w-full max-w-md">
+                <Command className="w-full max-w-md rounded-lg border shadow-md">
                   <CommandInput placeholder="Type a command or search..." />
                   <CommandList>
                     <CommandEmpty>No results found.</CommandEmpty>
@@ -601,5 +597,3 @@ function ComponentsPage() {
     </TooltipProvider>
   );
 }
-
-export default ComponentsPage;
