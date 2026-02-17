@@ -31,7 +31,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </nav>
             </div>
           </header>
-          <main className="container py-6">{children}</main>
+          <main className="py-6">{children}</main>
         </div>
         <ScrollRestoration />
         <Scripts />
